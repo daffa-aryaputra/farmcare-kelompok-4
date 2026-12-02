@@ -1,7 +1,16 @@
-farmcare
+# Hasil kompilasi bahasa C
 *.exe
 *.o
+*.obj
+*.out
 
-data/*.txt
+# Folder hasil build
+build/
+bin/
 
+# File sementara
+*.tmp
+*.log
+
+# File konfigurasi lokal VS Code
 .vscode/
