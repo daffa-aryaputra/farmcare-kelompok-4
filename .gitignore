@@ -1,0 +1,7 @@
+farmcare
+*.exe
+*.o
+
+data/*.txt
+
+.vscode/
