@@ -27,4 +27,7 @@ void cekStokMinimum(SistemFarmCare *app, float batas_minimum);
 void menuHargaJual(SistemFarmCare *app);
 void aturHargaJual(SistemFarmCare *app);
 
+void cariTanamanByNama(SistemFarmCare *app);
+void tampilkanHargaJual(SistemFarmCare *app);
+
 #endif

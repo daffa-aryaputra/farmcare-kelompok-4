@@ -1,60 +1,63 @@
+#include "include/utility.h"
+
+#include <ctype.h>
+#include <errno.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
-#include <errno.h>
-#include "include/utility.h"
 
-/* =========================================================
- * 1. PEMFORMATAN MATA UANG RUPIAH
- * ========================================================= */
+/* Mengubah nilai numerik menjadi format mata uang Rupiah, misal "Rp 1.200.000" */
 void formatRupiah(double nilai, char *buffer, size_t ukuran_buffer) {
     if (buffer == NULL || ukuran_buffer == 0) {
         return;
     }
 
-    int negatif = (nilai < 0);
-    double nilai_absolut = negatif ? -nilai : nilai;
+    int negatif = 0;
+    double nilai_absolut = nilai;
 
-    /* Pembulatan ke bilangan bulat terdekat tanpa perlu math.h */
-    unsigned long long angka = (unsigned long long)(nilai_absolut + 0.5);
+    if (nilai_absolut < 0.0) {
+        negatif = 1;
+        nilai_absolut = -nilai_absolut;
+    }
 
-    /* Ubah angka ke string digit polos terlebih dahulu */
-    char digit[32];
-    snprintf(digit, sizeof(digit), "%llu", angka);
+    /* Bulatkan ke bilangan bulat terdekat tanpa memerlukan library <math.h> */
+    unsigned long long bulat = (unsigned long long)(nilai_absolut + 0.5);
+    if (bulat == 0) {
+        negatif = 0; /* Hindari tampilan "-Rp 0" */
+    }
+
+    char angka_mentah[32];
+    char angka_format[48];
+    snprintf(angka_mentah, sizeof(angka_mentah), "%llu", bulat);
+
+    size_t panjang = strlen(angka_mentah);
+    size_t idx_tulis = 0;
 
     /* Sisipkan titik pemisah ribuan setiap 3 digit dari kanan */
-    char hasil_titik[48];
-    size_t panjang = strlen(digit);
-    size_t idx = 0;
-
     for (size_t i = 0; i < panjang; i++) {
-        hasil_titik[idx++] = digit[i];
-        size_t sisa = panjang - 1 - i;
-        if (sisa > 0 && sisa % 3 == 0) {
-            hasil_titik[idx++] = '.';
+        if (i > 0 && (panjang - i) % 3 == 0) {
+            angka_format[idx_tulis++] = '.';
         }
+        angka_format[idx_tulis++] = angka_mentah[i];
     }
-    hasil_titik[idx] = '\0';
+    angka_format[idx_tulis] = '\0';
 
-    /* Gabungkan prefiks tanda minus (jika ada) dan "Rp " */
-    if (negatif && angka > 0) {
-        snprintf(buffer, ukuran_buffer, "-Rp %s", hasil_titik);
+    if (negatif) {
+        snprintf(buffer, ukuran_buffer, "-Rp %s", angka_format);
     } else {
-        snprintf(buffer, ukuran_buffer, "Rp %s", hasil_titik);
+        snprintf(buffer, ukuran_buffer, "Rp %s", angka_format);
     }
 }
 
-/* =========================================================
- * 2. PEMBACAAN INPUT AMAN & SANITASI TEKS
- * ========================================================= */
+/* Membuang sisa karakter pada stream stdin hingga newline atau EOF */
 void bersihkanBufferInput(void) {
-    int c;
-    while ((c = getchar()) != '\n' && c != EOF) {
-        /* Membuang sisa karakter pada baris sebelumnya */
+    int karakter;
+    while ((karakter = getchar()) != '\n' && karakter != EOF) {
+        /* Sengaja dikosongkan untuk menguras sisa buffer */
     }
 }
 
+/* Membaca satu baris input secara aman; mengembalikan 1 jika berhasil, 0 jika gagal/EOF */
 int bacaBaris(char *buffer, size_t ukuran_buffer) {
     if (buffer == NULL || ukuran_buffer == 0) {
         return 0;
@@ -65,75 +68,74 @@ int bacaBaris(char *buffer, size_t ukuran_buffer) {
         return 0;
     }
 
-    /* Cek apakah newline '\n' ikut terbaca */
-    char *pos_newline = strchr(buffer, '\n');
-    if (pos_newline != NULL) {
-        *pos_newline = '\0';
-    } else {
-        /* Input melebihi ukuran buffer: buang sisanya di stdin */
+    size_t panjang = strlen(buffer);
+    if (panjang > 0 && buffer[panjang - 1] == '\n') {
+        buffer[panjang - 1] = '\0';
+        /* Hapus '\r' jika input berasal dari Windows (CRLF) */
+        if (panjang >= 2 && buffer[panjang - 2] == '\r') {
+            buffer[panjang - 2] = '\0';
+        }
+    } else if (!feof(stdin)) {
+        /* Input melebihi kapasitas buffer, buang sisa karakter agar tidak bocor ke input berikutnya */
         bersihkanBufferInput();
-    }
-
-    /* Hapus '\r' di akhir jika program membaca file uji berformat Windows (CRLF) */
-    size_t len = strlen(buffer);
-    if (len > 0 && buffer[len - 1] == '\r') {
-        buffer[len - 1] = '\0';
     }
 
     return 1;
 }
 
+/* Menghapus spasi di awal/akhir teks dan mengganti '|' menjadi '/' */
 void sanitasiTeks(char *teks) {
     if (teks == NULL) {
         return;
     }
 
-    /* 1. Lewati spasi di awal string */
-    char *awal = teks;
-    while (*awal != '\0' && isspace((unsigned char)*awal)) {
+    /* Cari posisi karakter pertama yang bukan spasi/tab */
+    size_t awal = 0;
+    while (teks[awal] != '\0' && isspace((unsigned char)teks[awal])) {
         awal++;
     }
 
-    /* Jika seluruh isi hanya spasi, jadikan string kosong */
-    if (*awal == '\0') {
-        teks[0] = '\0';
-        return;
+    /* Geser isi string ke indeks 0 jika terdapat spasi di depan */
+    size_t panjang = strlen(teks + awal);
+    if (awal > 0) {
+        memmove(teks, teks + awal, panjang + 1);
     }
 
-    /* Geser isi string ke indeks 0 jika ada spasi di depan */
-    if (awal != teks) {
-        memmove(teks, awal, strlen(awal) + 1);
+    /* Hapus spasi/tab di belakang string */
+    while (panjang > 0 && isspace((unsigned char)teks[panjang - 1])) {
+        teks[panjang - 1] = '\0';
+        panjang--;
     }
 
-    /* 2. Hapus spasi di akhir string */
-    size_t len = strlen(teks);
-    while (len > 0 && isspace((unsigned char)teks[len - 1])) {
-        teks[len - 1] = '\0';
-        len--;
-    }
-
-    /* 3. Ganti delimiter '|' menjadi '/' agar aman untuk file CSV/pipe-delimited */
-    for (size_t i = 0; i < len; i++) {
+    /* Ganti karakter '|' agar tidak merusak pemisah kolom saat simpan ke file */
+    for (size_t i = 0; i < panjang; i++) {
         if (teks[i] == '|') {
             teks[i] = '/';
         }
     }
 }
 
-/* =========================================================
- * 3. VALIDASI INPUT TEKS, ANGKA, & KONFIRMASI
- * ========================================================= */
+/* Meminta input teks wajib (tidak boleh kosong) yang otomatis disanitasi */
 void inputTeksWajib(const char *prompt, char *buffer, size_t ukuran_buffer) {
+    if (buffer == NULL || ukuran_buffer == 0) {
+        return;
+    }
+
     while (1) {
-        printf("%s", prompt);
+        if (prompt != NULL) {
+            printf("%s", prompt);
+        }
+
         if (!bacaBaris(buffer, ukuran_buffer)) {
-            printf("Terjadi kesalahan saat membaca input. Silakan coba lagi.\n");
-            continue;
+            buffer[0] = '\0';
+            printf("\n[!] Input terhenti (EOF).\n");
+            return;
         }
 
         sanitasiTeks(buffer);
-        if (strlen(buffer) == 0) {
-            printf("Input tidak boleh kosong. Silakan isi kembali.\n");
+
+        if (buffer[0] == '\0') {
+            printf("[!] Input tidak boleh kosong. Silakan coba lagi.\n");
             continue;
         }
 
@@ -141,33 +143,38 @@ void inputTeksWajib(const char *prompt, char *buffer, size_t ukuran_buffer) {
     }
 }
 
+/* Meminta input bilangan bulat dalam rentang [min, max] */
 int inputInt(const char *prompt, int min, int max) {
-    char buffer[64];
+    char baris[64];
 
     while (1) {
-        printf("%s", prompt);
-        if (!bacaBaris(buffer, sizeof(buffer))) {
+        if (prompt != NULL) {
+            printf("%s", prompt);
+        }
+
+        if (!bacaBaris(baris, sizeof(baris))) {
+            printf("\n[!] Input terhenti (EOF). Menggunakan nilai batas bawah (%d).\n", min);
+            return min;
+        }
+
+        sanitasiTeks(baris);
+        if (baris[0] == '\0') {
+            printf("[!] Input tidak boleh kosong. Masukkan angka %d sampai %d.\n", min, max);
             continue;
         }
 
-        sanitasiTeks(buffer);
-        if (strlen(buffer) == 0) {
-            printf("Input tidak boleh kosong. Masukkan angka bulat.\n");
-            continue;
-        }
-
-        char *endptr = NULL;
         errno = 0;
-        long nilai = strtol(buffer, &endptr, 10);
+        char *akhir = NULL;
+        long nilai = strtol(baris, &akhir, 10);
 
-        /* Pastikan seluruh karakter adalah angka valid dan tidak overflow */
-        if (endptr == buffer || *endptr != '\0' || errno == ERANGE) {
-            printf("Input tidak valid. Harap masukkan angka bulat saja.\n");
+        /* Pastikan seluruh teks adalah angka valid dan tidak overflow */
+        if (errno == ERANGE || akhir == baris || *akhir != '\0') {
+            printf("[!] Input harus berupa bilangan bulat yang valid.\n");
             continue;
         }
 
-        if (nilai < min || nilai > max) {
-            printf("Nilai harus berada di antara %d sampai %d.\n", min, max);
+        if (nilai < (long)min || nilai > (long)max) {
+            printf("[!] Nilai harus berada di antara %d sampai %d.\n", min, max);
             continue;
         }
 
@@ -175,33 +182,38 @@ int inputInt(const char *prompt, int min, int max) {
     }
 }
 
+/* Meminta input bilangan desimal dalam rentang [min, max] */
 float inputFloat(const char *prompt, float min, float max) {
-    char buffer[64];
+    char baris[64];
 
     while (1) {
-        printf("%s", prompt);
-        if (!bacaBaris(buffer, sizeof(buffer))) {
+        if (prompt != NULL) {
+            printf("%s", prompt);
+        }
+
+        if (!bacaBaris(baris, sizeof(baris))) {
+            printf("\n[!] Input terhenti (EOF). Menggunakan nilai batas bawah (%.2f).\n", min);
+            return min;
+        }
+
+        sanitasiTeks(baris);
+        if (baris[0] == '\0') {
+            printf("[!] Input tidak boleh kosong. Masukkan angka %.2f sampai %.2f.\n", min, max);
             continue;
         }
 
-        sanitasiTeks(buffer);
-        if (strlen(buffer) == 0) {
-            printf("Input tidak boleh kosong. Masukkan angka.\n");
-            continue;
-        }
-
-        char *endptr = NULL;
         errno = 0;
-        float nilai = strtof(buffer, &endptr);
+        char *akhir = NULL;
+        float nilai = strtof(baris, &akhir);
 
-        /* Validasi format angka desimal (gunakan titik, misal 12.5) */
-        if (endptr == buffer || *endptr != '\0' || errno == ERANGE) {
-            printf("Input tidak valid. Masukkan angka (gunakan titik untuk desimal, misal 12.5).\n");
+        if (errno == ERANGE || akhir == baris || *akhir != '\0') {
+            printf("[!] Input harus berupa angka desimal valid (gunakan titik, misal 12.5).\n");
             continue;
         }
 
+        /* Bentuk negasi ini sekaligus menolak nilai NaN */
         if (!(nilai >= min && nilai <= max)) {
-            printf("Nilai harus berada di antara %.2f sampai %.2f.\n", min, max);
+            printf("[!] Nilai harus berada di antara %.2f sampai %.2f.\n", min, max);
             continue;
         }
 
@@ -209,57 +221,63 @@ float inputFloat(const char *prompt, float min, float max) {
     }
 }
 
+/* Meminta konfirmasi y/n; mengembalikan 1 jika 'y', 0 jika 'n' */
 int inputKonfirmasi(const char *prompt) {
-    char buffer[16];
+    char baris[16];
 
     while (1) {
-        printf("%s (y/n): ", prompt);
-        if (!bacaBaris(buffer, sizeof(buffer))) {
-            continue;
+        if (prompt != NULL) {
+            printf("%s", prompt);
         }
 
-        sanitasiTeks(buffer);
-        if (strlen(buffer) == 1) {
-            char jawab = (char)tolower((unsigned char)buffer[0]);
-            if (jawab == 'y') {
+        if (!bacaBaris(baris, sizeof(baris))) {
+            printf("\n[!] Input terhenti (EOF). Membatalkan konfirmasi.\n");
+            return 0;
+        }
+
+        sanitasiTeks(baris);
+
+        if (strlen(baris) == 1) {
+            int huruf = tolower((unsigned char)baris[0]);
+            if (huruf == 'y') {
                 return 1;
             }
-            if (jawab == 'n') {
+            if (huruf == 'n') {
                 return 0;
             }
         }
 
-        printf("Pilihan tidak valid. Ketik 'y' untuk Ya atau 'n' untuk Tidak.\n");
+        printf("[!] Masukkan hanya huruf 'y' (ya) atau 'n' (tidak).\n");
     }
 }
 
-/* =========================================================
- * 4. VALIDASI TANGGAL & TAHUN KABISAT (DD-MM-YYYY)
- * ========================================================= */
+/* Mengembalikan 1 jika tahun kabisat, 0 jika bukan */
 int isTahunKabisat(int tahun) {
-    return (tahun % 4 == 0 && tahun % 100 != 0) || (tahun % 400 == 0);
+    return ((tahun % 4 == 0 && tahun % 100 != 0) || (tahun % 400 == 0)) ? 1 : 0;
 }
 
+/* Memeriksa format DD-MM-YYYY, rentang tahun, dan keabsahan jumlah hari */
 int validasiTanggal(const char *tanggal) {
     if (tanggal == NULL || strlen(tanggal) != 10) {
         return 0;
     }
 
-    /* Cek pemisah tanda strip pada posisi indeks 2 dan 5 */
+    /* Cek pemisah tanda hubung pada indeks ke-2 dan ke-5 */
     if (tanggal[2] != '-' || tanggal[5] != '-') {
         return 0;
     }
 
-    /* Cek semua posisi angka harus berupa digit 0-9 */
-    int indeks_digit[8] = {0, 1, 3, 4, 6, 7, 8, 9};
-    for (int i = 0; i < 8; i++) {
-        if (!isdigit((unsigned char)tanggal[indeks_digit[i]])) {
+    /* Cek seluruh posisi selain '-' harus berupa digit angka */
+    for (int i = 0; i < 10; i++) {
+        if (i == 2 || i == 5) {
+            continue;
+        }
+        if (!isdigit((unsigned char)tanggal[i])) {
             return 0;
         }
     }
 
-    /* Ekstrak nilai hari, bulan, dan tahun */
-    int hari  = (tanggal[0] - '0') * 10 + (tanggal[1] - '0');
+    int hari = (tanggal[0] - '0') * 10 + (tanggal[1] - '0');
     int bulan = (tanggal[3] - '0') * 10 + (tanggal[4] - '0');
     int tahun = (tanggal[6] - '0') * 1000 +
                 (tanggal[7] - '0') * 100 +
@@ -269,40 +287,54 @@ int validasiTanggal(const char *tanggal) {
     if (tahun < TAHUN_MIN || tahun > TAHUN_MAX) {
         return 0;
     }
+
     if (bulan < 1 || bulan > 12) {
         return 0;
     }
 
-    const int hari_per_bulan[12] = {
-        31, 28, 31, 30, 31, 30,
-        31, 31, 30, 31, 30, 31
-    };
+    int hari_per_bulan[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    int maks_hari = hari_per_bulan[bulan - 1];
 
-    int max_hari = hari_per_bulan[bulan - 1];
     if (bulan == 2 && isTahunKabisat(tahun)) {
-        max_hari = 29;
+        maks_hari = 29;
     }
 
-    return (hari >= 1 && hari <= max_hari);
+    if (hari < 1 || hari > maks_hari) {
+        return 0;
+    }
+
+    return 1;
 }
 
+/* Meminta input tanggal hingga format DD-MM-YYYY dan kalender valid */
 void inputTanggal(const char *prompt, char *buffer, size_t ukuran_buffer) {
     if (buffer == NULL || ukuran_buffer < 11) {
         return;
     }
 
+    /* Buffer sementara lebih besar agar spasi di depan/belakang tidak memotong tanggal */
+    char temp[32];
+
     while (1) {
-        printf("%s", prompt);
-        if (!bacaBaris(buffer, ukuran_buffer)) {
-            continue;
+        if (prompt != NULL) {
+            printf("%s", prompt);
         }
 
-        sanitasiTeks(buffer);
-        if (validasiTanggal(buffer)) {
+        if (!bacaBaris(temp, sizeof(temp))) {
+            buffer[0] = '\0';
+            printf("\n[!] Input terhenti (EOF).\n");
             return;
         }
 
-        printf("Tanggal tidak valid. Gunakan format DD-MM-YYYY (tahun %d-%d) yang benar secara kalender.\n",
-               TAHUN_MIN, TAHUN_MAX);
+        sanitasiTeks(temp);
+
+        if (!validasiTanggal(temp)) {
+            printf("[!] Tanggal tidak valid. Gunakan format DD-MM-YYYY (tahun %d-%d).\n",
+                   TAHUN_MIN, TAHUN_MAX);
+            continue;
+        }
+
+        snprintf(buffer, ukuran_buffer, "%s", temp);
+        return;
     }
 }

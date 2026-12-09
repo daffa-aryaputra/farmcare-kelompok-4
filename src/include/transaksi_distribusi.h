@@ -20,4 +20,6 @@ void catatDistribusi(SistemFarmCare *app);
 void tampilkanDaftarDistribusi(SistemFarmCare *app);
 void ubahStatusDistribusi(SistemFarmCare *app);
 
+NodeTransaksi *cariTransaksiByID(SistemFarmCare *app, int id_transaksi);
+
 #endif
