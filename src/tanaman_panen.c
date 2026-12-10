@@ -13,17 +13,7 @@
 /* ===================== FUNGSI INTERNAL (static) ===================== */
 
 /* Membuat ID tanaman baru = ID terbesar + 1 (mulai dari 1) */
-static int generateIdTanaman(SistemFarmCare *app)
-{
-    int id_maks = 0;
-    NodeTanaman *bantu;
 
-    if (app == NULL) return 1;
-    for (bantu = app->head_tanaman; bantu != NULL; bantu = bantu->next) {
-        if (bantu->data.id > id_maks) id_maks = bantu->data.id;
-    }
-    return id_maks + 1;
-}
 
 /* Membuat ID panen baru = ID terbesar + 1 (mulai dari 1) */
 static int generateIdPanen(SistemFarmCare *app)
@@ -167,12 +157,23 @@ void menuKelolaTanaman(SistemFarmCare *app)
     } while (pilihan != 0);
 }
 
-void tambahTanaman(SistemFarmCare *app)
-{
+void tambahTanaman(SistemFarmCare *app) {
     NodeTanaman *baru;
     NodeTanaman *ujung;
+    int id_baru;
 
-    if (app == NULL) return;
+    if (app == NULL) {
+        return;
+    }
+
+    printf("\n--- Tambah Tanaman ---\n");
+
+    /* Minta ID manual; rentang 1-999999 agar konsisten dengan menu ubah, hapus, panen, & harga */
+    id_baru = inputInt("ID tanaman (1-999999)      : ", 1, 999999);
+    if (cariTanamanByID(app, id_baru) != NULL) {
+        printf("Gagal: tanaman dengan ID %d sudah terdaftar.\n", id_baru);
+        return;
+    }
 
     baru = (NodeTanaman *)malloc(sizeof(NodeTanaman));
     if (baru == NULL) {
@@ -180,28 +181,29 @@ void tambahTanaman(SistemFarmCare *app)
         return;
     }
 
-    printf("\n--- Tambah Tanaman ---\n");
-    inputTeksWajib("Nama tanaman : ", baru->data.nama, sizeof(baru->data.nama));
+    baru->data.id = id_baru;
 
+    inputTeksWajib("Nama tanaman               : ", baru->data.nama, sizeof(baru->data.nama));
     if (namaSudahAda(app, baru->data.nama, 0)) {
         printf("Gagal: tanaman dengan nama tersebut sudah ada.\n");
         free(baru);
         return;
     }
 
-    inputTeksWajib("Kategori     : ", baru->data.kategori, sizeof(baru->data.kategori));
-    inputTeksWajib("Satuan (kg)  : ", baru->data.satuan, sizeof(baru->data.satuan));
-    baru->data.harga_jual = inputFloat("Harga jual per satuan (Rp): ", 0.0f, BATAS_FLOAT_MAKS);
-    baru->data.stok = 0.0f;   /* Stok awal 0, bertambah lewat pencatatan panen */
-    baru->data.id = generateIdTanaman(app);
+    inputTeksWajib("Kategori                   : ", baru->data.kategori, sizeof(baru->data.kategori));
+    inputTeksWajib("Satuan (kg)                : ", baru->data.satuan, sizeof(baru->data.satuan));
+    baru->data.harga_jual = inputFloat("Harga jual per satuan (Rp) : ", 0.0f, BATAS_FLOAT_MAKS);
+    baru->data.stok = 0.0f; /* Stok awal 0, bertambah lewat pencatatan panen */
     baru->next = NULL;
 
-    /* Sambungkan ke akhir list */
+    /* Sambungkan ke akhir linked list */
     if (app->head_tanaman == NULL) {
         app->head_tanaman = baru;
     } else {
         ujung = app->head_tanaman;
-        while (ujung->next != NULL) ujung = ujung->next;
+        while (ujung->next != NULL) {
+            ujung = ujung->next;
+        }
         ujung->next = baru;
     }
 

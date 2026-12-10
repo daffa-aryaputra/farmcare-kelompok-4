@@ -3,11 +3,11 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define FILE_TANAMAN    "data_tanaman.txt"
-#define FILE_PANEN      "data_panen.txt"
-#define FILE_BIAYA      "data_biaya.txt"
-#define FILE_TRANSAKSI  "data_transaksi.txt"
-#define FILE_DISTRIBUSI "data_distribusi.txt"
+#define FILE_TANAMAN    "test/data_tanaman.txt"
+#define FILE_PANEN      "test/data_panen.txt"
+#define FILE_BIAYA      "test/data_biaya.txt"
+#define FILE_TRANSAKSI  "test/data_transaksi.txt"
+#define FILE_DISTRIBUSI "test/data_distribusi.txt"
 
 #define PANJANG_BARIS_FILE 512
 

@@ -140,105 +140,58 @@ void tampilkanDashboard(SistemFarmCare *app) {
         return;
     }
 
-    int jml_tanaman = 0;
+    int jml_komoditas = 0;
     float total_stok = 0.0f;
+    float total_estimasi_keuntungan = 0.0f;
+
+    /* Hitung jumlah komoditas, total stok tersedia, dan akumulasi estimasi keuntungan */
     const NodeTanaman *curr_t = app->head_tanaman;
     while (curr_t != NULL) {
-        jml_tanaman++;
+        jml_komoditas++;
         total_stok += curr_t->data.stok;
+        total_estimasi_keuntungan += hitungKeuntunganTanaman(
+            app,
+            &curr_t->data,
+            NULL,
+            NULL,
+            NULL,
+            NULL,
+            NULL
+        );
         curr_t = curr_t->next;
     }
 
-    int jml_panen = 0;
+    /* Hitung total hasil panen dari seluruh catatan panen */
     float total_panen = 0.0f;
     const NodePanen *curr_p = app->head_panen;
     while (curr_p != NULL) {
-        jml_panen++;
         total_panen += curr_p->data.jumlah_panen;
         curr_p = curr_p->next;
     }
 
-    int jml_biaya = 0;
-    float total_biaya_prod = 0.0f;
-    const NodeBiaya *curr_b = app->head_biaya;
-    while (curr_b != NULL) {
-        jml_biaya++;
-        total_biaya_prod += curr_b->data.total_rupiah;
-        curr_b = curr_b->next;
-    }
-
-    int jml_trx = 0;
-    float total_pendapatan = 0.0f;
+    /* Hitung total nilai penjualan dari seluruh transaksi */
+    float total_penjualan = 0.0f;
     const NodeTransaksi *curr_trx = app->head_transaksi;
     while (curr_trx != NULL) {
-        jml_trx++;
-        total_pendapatan += curr_trx->data.total_penjualan;
+        total_penjualan += curr_trx->data.total_penjualan;
         curr_trx = curr_trx->next;
     }
 
-    int jml_dist = 0;
-    float total_biaya_dist = 0.0f;
-    const NodeDistribusi *curr_d = app->head_distribusi;
-    while (curr_d != NULL) {
-        jml_dist++;
-        total_biaya_dist += curr_d->data.biaya_distribusi;
-        curr_d = curr_d->next;
-    }
+    char buf_penjualan[40];
+    char buf_keuntungan[40];
 
-    int jml_riwayat = 0;
-    const NodeRiwayat *curr_r = app->top_riwayat;
-    while (curr_r != NULL) {
-        jml_riwayat++;
-        curr_r = curr_r->next;
-    }
+    formatRupiah(total_penjualan, buf_penjualan, sizeof(buf_penjualan));
+    formatRupiah(total_estimasi_keuntungan, buf_keuntungan, sizeof(buf_keuntungan));
 
-    char buf_biaya_prod[40];
-    char buf_biaya_dist[40];
-    char buf_pendapatan[40];
-    char buf_arus_kas[40];
-
-    float arus_kas = total_pendapatan - (total_biaya_prod + total_biaya_dist);
-    formatRupiah(total_biaya_prod, buf_biaya_prod, (int)sizeof(buf_biaya_prod));
-    formatRupiah(total_biaya_dist, buf_biaya_dist, (int)sizeof(buf_biaya_dist));
-    formatRupiah(total_pendapatan, buf_pendapatan, (int)sizeof(buf_pendapatan));
-    formatRupiah(arus_kas, buf_arus_kas, (int)sizeof(buf_arus_kas));
-
-    printf("\n============================================================\n");
-    printf("                  DASHBOARD RINGKASAN FARMCARE              \n");
-    printf("============================================================\n");
-    printf(" Data Master & Stok:\n");
-    printf("   - Jenis Tanaman Terdaftar  : %d jenis\n", jml_tanaman);
-    printf("   - Total Stok Gudang        : %.2f unit\n", total_stok);
-    printf("   - Catatan Panen            : %d entri (Total: %.2f unit)\n", jml_panen, total_panen);
-    printf("------------------------------------------------------------\n");
-    printf(" Operasional & Keuangan:\n");
-    printf("   - Catatan Biaya Produksi   : %d entri (%s)\n", jml_biaya, buf_biaya_prod);
-    printf("   - Transaksi Penjualan      : %d entri (%s)\n", jml_trx, buf_pendapatan);
-    printf("   - Pengiriman / Distribusi  : %d entri (Ongkir: %s)\n", jml_dist, buf_biaya_dist);
-    printf("   - Arus Kas Bersih (Cashflow): %s\n", buf_arus_kas);
-    printf("------------------------------------------------------------\n");
-    printf(" Riwayat Aksi (Undo Stack)    : %d aksi tersimpan\n", jml_riwayat);
-
-    /* Tampilkan peringatan jika ada tanaman dengan stok menipis atau habis */
-    printf("------------------------------------------------------------\n");
-    printf(" Peringatan Stok Menipis (<= %.0f unit):\n", BATAS_STOK_MENIPIS);
-    int ada_menipis = 0;
-    curr_t = app->head_tanaman;
-    while (curr_t != NULL) {
-        if (curr_t->data.stok <= BATAS_STOK_MENIPIS) {
-            printf("   [!] ID %d - %-20s : %.2f %s\n",
-                   curr_t->data.id,
-                   curr_t->data.nama,
-                   curr_t->data.stok,
-                   curr_t->data.satuan);
-            ada_menipis = 1;
-        }
-        curr_t = curr_t->next;
-    }
-    if (!ada_menipis) {
-        printf("   Semua stok tanaman dalam kondisi aman.\n");
-    }
-    printf("============================================================\n");
+    printf("\n====================================================\n");
+    printf("             DASHBOARD RINGKASAN FARMCARE           \n");
+    printf("====================================================\n");
+    printf("  Jumlah Komoditas    : %d jenis\n", jml_komoditas);
+    printf("  Total Panen         : %.2f unit\n", total_panen);
+    printf("  Stok Tersedia       : %.2f unit\n", total_stok);
+    printf("  Nilai Penjualan     : %s\n", buf_penjualan);
+    printf("  Estimasi Keuntungan : %s\n", buf_keuntungan);
+    printf("====================================================\n");
 }
 
 void tampilkanRekapPanenBulanan(SistemFarmCare *app) {
