@@ -469,7 +469,7 @@ void undoAksiTerakhir(SistemFarmCare *app) {
     printf("  ID Tanaman : %d\n", target->id_tanaman);
     printf("  Nilai Lama : %.2f\n", target->nilai_lama);
 
-    if (!inputKonfirmasi("Yakin ingin membatalkan (Undo) aksi ini?")) {
+    if (!inputKonfirmasi("Yakin ingin membatalkan (Undo) aksi ini? (y/n): ")) {
         printf("Proses Undo dibatalkan.\n");
         return;
     }
@@ -477,7 +477,7 @@ void undoAksiTerakhir(SistemFarmCare *app) {
     NodeTanaman *tanaman = cariTanamanById(app, target->id_tanaman);
     if (tanaman == NULL) {
         printf("[PERINGATAN] Tanaman ID %d tidak ditemukan (mungkin sudah dihapus).\n",
-               target->id_tanaman);
+            target->id_tanaman);
         printf("Entri riwayat tetap dihapus dari Stack.\n");
     } else {
         switch (target->jenis_aksi) {

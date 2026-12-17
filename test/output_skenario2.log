@@ -1,0 +1,206 @@
+Memuat data FarmCare...
+[SUKSES] Data dimuat -> Tanaman: 1, Panen: 1, Biaya: 3, Transaksi: 1, Distribusi: 1
+
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+====================================================
+             DASHBOARD RINGKASAN FARMCARE           
+====================================================
+  Jumlah Komoditas    : 1 jenis
+  Total Panen         : 500.00 unit
+  Stok Tersedia       : 300.00 unit
+  Nilai Penjualan     : Rp 1.200.000
+  Estimasi Keuntungan : Rp 850.000
+====================================================
+
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+=== PENJUALAN ===
+1. Catat penjualan
+2. Tampilkan daftar penjualan
+3. Cari transaksi berdasarkan ID
+0. Kembali
+Pilih menu: 
+ID    Nama                      Stok      
+---------------------------------------------
+101   Tomat                     300.00   kg
+Masukkan ID tanaman: Stok tersedia: 300.00 kg
+Nama pembeli: Tanggal penjualan (DD-MM-YYYY): Jumlah dijual: Penjualan ditolak: jumlah (350.00) melebihi stok (300.00).
+
+=== PENJUALAN ===
+1. Catat penjualan
+2. Tampilkan daftar penjualan
+3. Cari transaksi berdasarkan ID
+0. Kembali
+Pilih menu: 
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+=== DISTRIBUSI ===
+1. Catat distribusi
+2. Tampilkan daftar distribusi
+3. Ubah status distribusi
+0. Kembali
+Pilih menu: 
+Distribusi terkait transaksi penjualan? (stok TIDAK dipotong lagi)
+Isi 0 jika distribusi tidak terkait penjualan (stok akan dipotong).
+ID transaksi (0 = tanpa transaksi): Transaksi ID 1 sudah pernah didistribusikan.
+
+=== DISTRIBUSI ===
+1. Catat distribusi
+2. Tampilkan daftar distribusi
+3. Ubah status distribusi
+0. Kembali
+Pilih menu: 
+ID   Trans.  Tanaman  Tujuan           Penerima         Tanggal     Jumlah   Biaya          Status   
+--------------------------------------------------------------------------------------------------------
+1    1       101      Pasar Induk Kota Budi Santoso     11-12-2026  200.00   Rp 50.000      Diproses 
+Masukkan ID distribusi: Status saat ini: Diproses
+1. Diproses
+2. Dikirim
+3. Selesai
+Pilih status baru: Status distribusi ID 1 diubah menjadi Dikirim.
+
+=== DISTRIBUSI ===
+1. Catat distribusi
+2. Tampilkan daftar distribusi
+3. Ubah status distribusi
+0. Kembali
+Pilih menu: 
+ID   Trans.  Tanaman  Tujuan           Penerima         Tanggal     Jumlah   Biaya          Status   
+--------------------------------------------------------------------------------------------------------
+1    1       101      Pasar Induk Kota Budi Santoso     11-12-2026  200.00   Rp 50.000      Dikirim  
+Masukkan ID distribusi: Status saat ini: Dikirim
+1. Diproses
+2. Dikirim
+3. Selesai
+Pilih status baru: Status baru harus lebih lanjut dari status saat ini.
+
+=== DISTRIBUSI ===
+1. Catat distribusi
+2. Tampilkan daftar distribusi
+3. Ubah status distribusi
+0. Kembali
+Pilih menu: 
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+===== KELOLA DATA TANAMAN =====
+1. Tambah Tanaman
+2. Tampilkan Daftar Tanaman
+3. Ubah Tanaman
+4. Hapus Tanaman
+5. Cari Tanaman (Nama)
+0. Kembali
+Pilih menu: 
+--- Tambah Tanaman ---
+ID tanaman (1-999999)      : Gagal: tanaman dengan ID 101 sudah terdaftar.
+
+===== KELOLA DATA TANAMAN =====
+1. Tambah Tanaman
+2. Tampilkan Daftar Tanaman
+3. Ubah Tanaman
+4. Hapus Tanaman
+5. Cari Tanaman (Nama)
+0. Kembali
+Pilih menu: 
+--- Daftar Tanaman ---
+ID   Nama                   Kategori       Satuan   Harga Jual       Stok      
+-------------------------------------------------------------------------------
+101  Tomat                  Sayuran        kg       Rp 6.000         300.00    
+
+Masukkan ID tanaman yang dihapus: Gagal: tanaman 'Tomat' masih dipakai di data panen/biaya/penjualan/distribusi.
+
+===== KELOLA DATA TANAMAN =====
+1. Tambah Tanaman
+2. Tampilkan Daftar Tanaman
+3. Ubah Tanaman
+4. Hapus Tanaman
+5. Cari Tanaman (Nama)
+0. Kembali
+Pilih menu: 
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+Ada perubahan data yang belum disimpan. Simpan sebelum keluar? (y/n): 
+Terima kasih telah menggunakan FarmCare. Sampai jumpa!

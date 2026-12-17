@@ -143,8 +143,9 @@ void menuKelolaTanaman(SistemFarmCare *app)
         printf("3. Ubah Tanaman\n");
         printf("4. Hapus Tanaman\n");
         printf("5. Cari Tanaman (Nama)\n");
+        printf("6. Tampilkan Tanaman Berdasarkan Kategori\n");
         printf("0. Kembali\n");
-        pilihan = inputInt("Pilih menu: ", 0, 5);
+        pilihan = inputInt("Pilih menu: ", 0, 6);
 
         switch (pilihan) {
             case 1: tambahTanaman(app); break;
@@ -152,6 +153,7 @@ void menuKelolaTanaman(SistemFarmCare *app)
             case 3: ubahTanaman(app); break;
             case 4: hapusTanaman(app); break;
             case 5: cariTanamanByNama(app); break;
+            case 6: tampilkanTanamanByKategori(app); break;
             default: break;
         }
     } while (pilihan != 0);
@@ -191,7 +193,7 @@ void tambahTanaman(SistemFarmCare *app) {
     }
 
     inputTeksWajib("Kategori                   : ", baru->data.kategori, sizeof(baru->data.kategori));
-    inputTeksWajib("Satuan (kg)                : ", baru->data.satuan, sizeof(baru->data.satuan));
+    inputTeksWajib("Satuan (ons/kg/ikat)       : ", baru->data.satuan, sizeof(baru->data.satuan));
     baru->data.harga_jual = inputFloat("Harga jual per satuan (Rp) : ", 0.0f, BATAS_FLOAT_MAKS);
     baru->data.stok = 0.0f; /* Stok awal 0, bertambah lewat pencatatan panen */
     baru->next = NULL;
@@ -265,7 +267,7 @@ void ubahTanaman(SistemFarmCare *app)
     inputTeksWajib("Kategori baru : ", kategori_baru, sizeof(kategori_baru));
     inputTeksWajib("Satuan baru   : ", satuan_baru, sizeof(satuan_baru));
 
-    if (!inputKonfirmasi("Simpan perubahan?")) {
+    if (!inputKonfirmasi("Simpan perubahan? (y/n):")) {
         printf("Perubahan dibatalkan.\n");
         return;
     }
@@ -303,7 +305,7 @@ void hapusTanaman(SistemFarmCare *app)
         return;
     }
 
-    if (!inputKonfirmasi("Yakin ingin menghapus tanaman ini?")) {
+    if (!inputKonfirmasi("Yakin ingin menghapus tanaman ini? (y/n): ")) {
         printf("Penghapusan dibatalkan.\n");
         return;
     }
@@ -352,6 +354,55 @@ void cariTanamanByNama(SistemFarmCare *app)
         }
     }
     if (!ditemukan) printf("Tidak ada tanaman yang cocok dengan '%s'.\n", kata);
+}
+
+/* Opsional: gunakan helper ini jika ingin pencocokan kategori sama persis (tanpa beda kapital) */
+static int samaTanpaKapital(const char *a, const char *b) {
+    size_t i = 0;
+    while (a[i] != '\0' && b[i] != '\0') {
+        if (tolower((unsigned char)a[i]) != tolower((unsigned char)b[i])) {
+            return 0;
+        }
+        i++;
+    }
+    return a[i] == '\0' && b[i] == '\0';
+}
+
+void tampilkanTanamanByKategori(SistemFarmCare *app) {
+    NodeTanaman *bantu;
+    char kategori_cari[30];
+    char buf_harga[40];
+    int ditemukan = 0;
+
+    if (app == NULL) return;
+    if (app->head_tanaman == NULL) {
+        printf("\nBelum ada data tanaman.\n");
+        return;
+    }
+
+    inputTeksWajib("\nMasukkan kategori yang ingin ditampilkan (mis. Sayuran/Buah-buahan): ",
+                   kategori_cari, sizeof(kategori_cari));
+
+    printf("\n--- Daftar Tanaman Kategori: %s ---\n", kategori_cari);
+    for (bantu = app->head_tanaman; bantu != NULL; bantu = bantu->next) {
+        /* Ganti samaTanpaKapital(...) menjadi mengandungKata(...) jika ingin pencarian parsial */
+        if (samaTanpaKapital(bantu->data.kategori, kategori_cari)) {
+            if (!ditemukan) {
+                printf("%-4s %-22s %-14s %-8s %-16s %-10s\n",
+                       "ID", "Nama", "Kategori", "Satuan", "Harga Jual", "Stok");
+                printf("------------------------------------------------------------------------------\n");
+            }
+            formatRupiah(bantu->data.harga_jual, buf_harga, sizeof(buf_harga));
+            printf("%-4d %-22s %-14s %-8s %-16s %-10.2f\n",
+                   bantu->data.id, bantu->data.nama, bantu->data.kategori,
+                   bantu->data.satuan, buf_harga, bantu->data.stok);
+            ditemukan = 1;
+        }
+    }
+
+    if (!ditemukan) {
+        printf("Tidak ada tanaman dengan kategori '%s'.\n", kategori_cari);
+    }
 }
 
 /* ===================== MENU 3: CATAT PANEN ===================== */
@@ -412,7 +463,7 @@ void catatHasilPanen(SistemFarmCare *app)
     inputTeksWajib("Kualitas (mis. A/B/C): ", baru->data.kualitas, sizeof(baru->data.kualitas));
     inputTeksWajib("Lokasi lahan: ", baru->data.lokasi, sizeof(baru->data.lokasi));
 
-    if (!inputKonfirmasi("Simpan catatan panen ini?")) {
+    if (!inputKonfirmasi("Simpan catatan panen ini? (y/n): ")) {
         printf("Pencatatan dibatalkan.\n");
         free(baru);
         return;
@@ -616,7 +667,7 @@ void aturHargaJual(SistemFarmCare *app)
     formatRupiah(harga_lama, buf_lama, sizeof(buf_lama));
     formatRupiah(harga_baru, buf_baru, sizeof(buf_baru));
     printf("Perubahan: %s -> %s\n", buf_lama, buf_baru);
-    if (!inputKonfirmasi("Simpan harga baru?")) {
+    if (!inputKonfirmasi("Simpan harga baru? (y/n):")) {
         printf("Perubahan dibatalkan.\n");
         return;
     }

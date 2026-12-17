@@ -330,7 +330,7 @@ void inputTanggal(const char *prompt, char *buffer, size_t ukuran_buffer) {
 
         if (!validasiTanggal(temp)) {
             printf("[!] Tanggal tidak valid. Gunakan format DD-MM-YYYY (tahun %d-%d).\n",
-                   TAHUN_MIN, TAHUN_MAX);
+                TAHUN_MIN, TAHUN_MAX);
             continue;
         }
 

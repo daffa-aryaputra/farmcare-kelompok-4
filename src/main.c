@@ -175,9 +175,9 @@ int main(void) {
         }
     }
 
-    /* Bebaskan seluruh memori Linked List & Stack sebelum program berakhir */
+    //Fungsi untuk membebaskan seluruh memori sebelum program berakhir
     bebaskanSemuaMemori(&app);
-    printf("\nTerima kasih telah menggunakan FarmCare. Sampai jumpa!\n");
+    printf("\nTerima kasih telah menggunakan FarmCare.\n");
 
     return 0;
 }

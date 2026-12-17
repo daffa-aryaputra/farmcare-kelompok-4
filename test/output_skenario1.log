@@ -1,0 +1,468 @@
+Memuat data FarmCare...
+[INFO] File test/data_tanaman.txt belum ada, memulai daftar tanaman kosong.
+[INFO] File test/data_panen.txt belum ada, memulai data panen kosong.
+[INFO] File test/data_biaya.txt belum ada, memulai data biaya kosong.
+[INFO] File test/data_transaksi.txt belum ada, memulai data transaksi kosong.
+[INFO] File test/data_distribusi.txt belum ada, memulai data distribusi kosong.
+[SUKSES] Data dimuat -> Tanaman: 0, Panen: 0, Biaya: 0, Transaksi: 0, Distribusi: 0
+
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+===== KELOLA DATA TANAMAN =====
+1. Tambah Tanaman
+2. Tampilkan Daftar Tanaman
+3. Ubah Tanaman
+4. Hapus Tanaman
+5. Cari Tanaman (Nama)
+0. Kembali
+Pilih menu: 
+--- Tambah Tanaman ---
+ID tanaman (1-999999)      : Nama tanaman               : Kategori                   : Satuan (kg)                : Harga jual per satuan (Rp) : Tanaman berhasil ditambahkan dengan ID 101.
+
+===== KELOLA DATA TANAMAN =====
+1. Tambah Tanaman
+2. Tampilkan Daftar Tanaman
+3. Ubah Tanaman
+4. Hapus Tanaman
+5. Cari Tanaman (Nama)
+0. Kembali
+Pilih menu: 
+--- Daftar Tanaman ---
+ID   Nama                   Kategori       Satuan   Harga Jual       Stok      
+-------------------------------------------------------------------------------
+101  Tomat                  Sayuran        kg       Rp 6.000         0.00      
+
+===== KELOLA DATA TANAMAN =====
+1. Tambah Tanaman
+2. Tampilkan Daftar Tanaman
+3. Ubah Tanaman
+4. Hapus Tanaman
+5. Cari Tanaman (Nama)
+0. Kembali
+Pilih menu: 
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+===== CATAT HASIL PANEN =====
+1. Catat Hasil Panen
+2. Tampilkan Riwayat Panen
+0. Kembali
+Pilih menu: 
+--- Daftar Tanaman ---
+ID   Nama                   Kategori       Satuan   Harga Jual       Stok      
+-------------------------------------------------------------------------------
+101  Tomat                  Sayuran        kg       Rp 6.000         0.00      
+
+Masukkan ID tanaman yang dipanen: Tanggal panen (DD-MM-YYYY): Jumlah panen: Kualitas (mis. A/B/C): Lokasi lahan: Simpan catatan panen ini?Panen tercatat (ID 1). Stok Tomat sekarang: 500.00 kg
+
+===== CATAT HASIL PANEN =====
+1. Catat Hasil Panen
+2. Tampilkan Riwayat Panen
+0. Kembali
+Pilih menu: 
+--- Riwayat Panen ---
+ID   Tanaman              Tanggal      Jumlah     Kualitas  Lokasi            
+-------------------------------------------------------------------------------
+1    Tomat                10-12-2026   500.00     A         Lahan Utara       
+
+===== CATAT HASIL PANEN =====
+1. Catat Hasil Panen
+2. Tampilkan Riwayat Panen
+0. Kembali
+Pilih menu: 
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+=== BIAYA PRODUKSI ===
+1. Tambah biaya produksi
+2. Tampilkan rincian biaya
+0. Kembali
+Pilih menu: 
+ID    Nama                      Stok      
+---------------------------------------------
+101   Tomat                     500.00   kg
+Masukkan ID tanaman: 
+Jenis biaya:
+1. Bibit (input rupiah)
+2. Pupuk (jumlah barang x tarif per satuan)
+3. Tenaga kerja (hari kerja x upah per hari)
+4. Lainnya (input rupiah)
+Pilih jenis biaya: Tanggal biaya (DD-MM-YYYY): Biaya (Rp): Biaya produksi berhasil dicatat (ID 1). Total: Rp 200.000
+
+=== BIAYA PRODUKSI ===
+1. Tambah biaya produksi
+2. Tampilkan rincian biaya
+0. Kembali
+Pilih menu: 
+ID    Nama                      Stok      
+---------------------------------------------
+101   Tomat                     500.00   kg
+Masukkan ID tanaman: 
+Jenis biaya:
+1. Bibit (input rupiah)
+2. Pupuk (jumlah barang x tarif per satuan)
+3. Tenaga kerja (hari kerja x upah per hari)
+4. Lainnya (input rupiah)
+Pilih jenis biaya: Tanggal biaya (DD-MM-YYYY): Jumlah pupuk (kg/liter): Harga per kg/liter (Rp): Biaya produksi berhasil dicatat (ID 2). Total: Rp 250.000
+
+=== BIAYA PRODUKSI ===
+1. Tambah biaya produksi
+2. Tampilkan rincian biaya
+0. Kembali
+Pilih menu: 
+ID    Nama                      Stok      
+---------------------------------------------
+101   Tomat                     500.00   kg
+Masukkan ID tanaman: 
+Jenis biaya:
+1. Bibit (input rupiah)
+2. Pupuk (jumlah barang x tarif per satuan)
+3. Tenaga kerja (hari kerja x upah per hari)
+4. Lainnya (input rupiah)
+Pilih jenis biaya: Tanggal biaya (DD-MM-YYYY): Jumlah hari kerja: Upah per hari (Rp): Biaya produksi berhasil dicatat (ID 3). Total: Rp 300.000
+
+=== BIAYA PRODUKSI ===
+1. Tambah biaya produksi
+2. Tampilkan rincian biaya
+0. Kembali
+Pilih menu: 
+ID   Tanaman  Tanggal     Jenis         Rincian                        Total
+------------------------------------------------------------------------------------
+1    101      01-12-2026  Bibit         Rp 200.000                     Rp 200.000
+2    101      03-12-2026  Pupuk         50.00 x Rp 5.000               Rp 250.000
+3    101      05-12-2026  Tenaga Kerja  3 hari x Rp 100.000            Rp 300.000
+
+=== BIAYA PRODUKSI ===
+1. Tambah biaya produksi
+2. Tampilkan rincian biaya
+0. Kembali
+Pilih menu: 
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+=== PENJUALAN ===
+1. Catat penjualan
+2. Tampilkan daftar penjualan
+3. Cari transaksi berdasarkan ID
+0. Kembali
+Pilih menu: 
+ID    Nama                      Stok      
+---------------------------------------------
+101   Tomat                     500.00   kg
+Masukkan ID tanaman: Stok tersedia: 500.00 kg
+Nama pembeli: Tanggal penjualan (DD-MM-YYYY): Jumlah dijual: Penjualan berhasil (ID 1). 200.00 x Rp 6.000 = Rp 1.200.000
+Sisa stok Tomat: 300.00 kg
+
+=== PENJUALAN ===
+1. Catat penjualan
+2. Tampilkan daftar penjualan
+3. Cari transaksi berdasarkan ID
+0. Kembali
+Pilih menu: 
+ID   Tanaman  Pembeli              Tanggal     Jumlah    Harga            Total           
+---------------------------------------------------------------------------------------
+1    101      Pasar Induk          11-12-2026  200.00    Rp 6.000         Rp 1.200.000    
+
+=== PENJUALAN ===
+1. Catat penjualan
+2. Tampilkan daftar penjualan
+3. Cari transaksi berdasarkan ID
+0. Kembali
+Pilih menu: 
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+=== DISTRIBUSI ===
+1. Catat distribusi
+2. Tampilkan daftar distribusi
+3. Ubah status distribusi
+0. Kembali
+Pilih menu: 
+Distribusi terkait transaksi penjualan? (stok TIDAK dipotong lagi)
+Isi 0 jika distribusi tidak terkait penjualan (stok akan dipotong).
+ID transaksi (0 = tanpa transaksi): Transaksi ditemukan: pembeli Pasar Induk, jumlah 200.00
+Jumlah dikirim: Tujuan pengiriman: Nama penerima: Tanggal distribusi (DD-MM-YYYY): Biaya distribusi (Rp): Distribusi berhasil dicatat (ID 1, status: Diproses).
+Stok tidak dipotong lagi karena sudah dipotong saat penjualan.
+
+=== DISTRIBUSI ===
+1. Catat distribusi
+2. Tampilkan daftar distribusi
+3. Ubah status distribusi
+0. Kembali
+Pilih menu: 
+ID   Trans.  Tanaman  Tujuan           Penerima         Tanggal     Jumlah   Biaya          Status   
+--------------------------------------------------------------------------------------------------------
+1    1       101      Pasar Induk Kota Budi Santoso     11-12-2026  200.00   Rp 50.000      Diproses 
+
+=== DISTRIBUSI ===
+1. Catat distribusi
+2. Tampilkan daftar distribusi
+3. Ubah status distribusi
+0. Kembali
+Pilih menu: 
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+===== PERSEDIAAN / STOK =====
+1. Tampilkan Stok
+2. Cek Stok Minimum
+0. Kembali
+Pilih menu: 
+--- Persediaan Saat Ini ---
+ID   Nama                   Stok         Satuan   Status    
+--------------------------------------------------------------
+101  Tomat                  300.00       kg       AMAN      
+(Status MENIPIS jika stok < 10)
+
+===== PERSEDIAAN / STOK =====
+1. Tampilkan Stok
+2. Cek Stok Minimum
+0. Kembali
+Pilih menu: 
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+====================================================
+             DASHBOARD RINGKASAN FARMCARE           
+====================================================
+  Jumlah Komoditas    : 1 jenis
+  Total Panen         : 500.00 unit
+  Stok Tersedia       : 300.00 unit
+  Nilai Penjualan     : Rp 1.200.000
+  Estimasi Keuntungan : Rp 850.000
+====================================================
+
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+--- MENU LAPORAN & ESTIMASI KEUNTUNGAN ---
+1. Rekap Panen 12 Bulan (Array Tetap)
+2. Estimasi Keuntungan Proporsional per Tanaman
+0. Kembali ke Menu Utama
+Pilih submenu (0-2): 
+============================================================
+                 REKAP HASIL PANEN 12 BULAN                 
+============================================================
+Masukkan tahun rekap (0 untuk semua tahun): 
+Periode: Tahun 2026
+------------------------------------------------------------
+ Bulan        | Jml Panen    | Total Hasil       
+------------------------------------------------------------
+ Januari      | 0            |       0.00 unit
+ Februari     | 0            |       0.00 unit
+ Maret        | 0            |       0.00 unit
+ April        | 0            |       0.00 unit
+ Mei          | 0            |       0.00 unit
+ Juni         | 0            |       0.00 unit
+ Juli         | 0            |       0.00 unit
+ Agustus      | 0            |       0.00 unit
+ September    | 0            |       0.00 unit
+ Oktober      | 0            |       0.00 unit
+ November     | 0            |       0.00 unit
+ Desember     | 1            |     500.00 unit
+------------------------------------------------------------
+ TOTAL        | 1            |     500.00 unit
+============================================================
+
+--- MENU LAPORAN & ESTIMASI KEUNTUNGAN ---
+1. Rekap Panen 12 Bulan (Array Tetap)
+2. Estimasi Keuntungan Proporsional per Tanaman
+0. Kembali ke Menu Utama
+Pilih submenu (0-2): 
+============================================================
+       LAPORAN ESTIMASI KEUNTUNGAN PROPORSIONAL             
+============================================================
+ID: 101 | Tomat (Sayuran)
+  Terjual / Sisa Stok     : 200.00 / 300.00 kg
+  Total Pendapatan        : Rp 1.200.000
+  Biaya Prod. Keseluruhan : Rp 750.000
+  Biaya Prod. Proporsional: Rp 300.000
+  Biaya Distribusi        : Rp 50.000
+  Estimasi Laba/Rugi      : Rp 850.000 [UNTUNG]
+------------------------------------------------------------
+ REKAP TOTAL KESELURUHAN:
+  Total Pendapatan        : Rp 1.200.000
+  Total Biaya Proporsional: Rp 300.000
+  Total Biaya Distribusi  : Rp 50.000
+  Total Estimasi Laba/Rugi: Rp 850.000 [UNTUNG]
+============================================================
+
+--- MENU LAPORAN & ESTIMASI KEUNTUNGAN ---
+1. Rekap Panen 12 Bulan (Array Tetap)
+2. Estimasi Keuntungan Proporsional per Tanaman
+0. Kembali ke Menu Utama
+Pilih submenu (0-2): Kembali ke menu utama...
+
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+--- MANAJEMEN FILE DATA ---
+1. Simpan Semua Data ke File
+2. Muat Ulang Data dari File
+0. Kembali
+Pilih aksi (0-2): 
+[SUKSES] Seluruh data (5 file) berhasil disimpan ke disk.
+
+Tekan [Enter] untuk kembali ke menu utama...
+====================================================
+   FARMCARE - SISTEM PANEN & DISTRIBUSI PERTANIAN   
+====================================================
+   1. Dashboard Ringkasan
+   2. Kelola Data Tanaman
+   3. Pencatatan Hasil Panen
+   4. Pengelolaan Persediaan (Stok)
+   5. Biaya Produksi
+   6. Pengaturan Harga Jual
+   7. Transaksi Penjualan
+   8. Distribusi Hasil Panen
+   9. Laporan Panen Bulanan & Estimasi Keuntungan
+  10. Riwayat Aktivitas & Undo
+  11. Simpan / Muat Data File
+  12. Keluar Aplikasi
+====================================================
+Pilih menu (1-12): 
+
+Terima kasih telah menggunakan FarmCare. Sampai jumpa!

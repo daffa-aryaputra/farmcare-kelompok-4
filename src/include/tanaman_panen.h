@@ -12,6 +12,7 @@ void tambahTanaman(SistemFarmCare *app);
 void tampilkanDaftarTanaman(SistemFarmCare *app);
 void ubahTanaman(SistemFarmCare *app);
 void hapusTanaman(SistemFarmCare *app);
+void tampilkanTanamanByKategori(SistemFarmCare *app);
 
 /* Menu 3: Pencatatan Hasil Panen (F04) */
 void menuCatatPanen(SistemFarmCare *app);

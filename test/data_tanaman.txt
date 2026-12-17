@@ -1,1 +1,4 @@
-201|tomat|sayur|kg|5000.00|0.00
+101|Tomat|Sayuran|kg|6000.00|375.00
+102|Pisang|Buah-buahan|kg|4000.00|15.00
+103|Wortel|Sayuran|kg|4500.00|0.00
+104|Kangkung|Sayuran|ikat|3000.00|0.00
